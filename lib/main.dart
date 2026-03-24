@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'apps/task1/tap_demo.dart';
-import 'apps/task2/double_tap_color.dart';
-import 'apps/task3/long_press_card.dart';
-import 'apps/task4/tap_counter.dart';
-import 'apps/task5/pointer_coordinates.dart';
+import 'apps/bai1/registration_form.dart';
+import 'apps/bai2/personal_info_form.dart';
+import 'apps/bai3/survey_form.dart';
+import 'apps/bai4/booking_form.dart';
+import 'apps/bai5/file_upload_form.dart';
+import 'apps/bai6/advanced_registration_form.dart';
 
 void main() {
   runApp(const MyApp());
@@ -15,8 +16,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'BTLT3 Gesture Exercises',
+      title: 'BTLT4 - Form Validation',
       theme: ThemeData(primarySwatch: Colors.blue),
+      debugShowCheckedModeBanner: false,
       home: const HomePage(),
     );
   }
@@ -28,20 +30,27 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('BTLT3 - Gesture Exercises')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Text('Sinh viên: Le Thai Bao - MSSV: 6451071003', style: TextStyle(fontWeight: FontWeight.bold)),
-            const SizedBox(height: 16),
-            _navButton(context, '1. Tap cơ bản (Tap Demo)', const TapDemoPage()),
-            _navButton(context, '2. Double Tap đổi màu', const DoubleTapColorPage()),
-            _navButton(context, '3. Long Press hiển thị thông báo', const LongPressCardPage()),
-            _navButton(context, '4. Đếm số lần Tap', const TapCounterPage()),
-            _navButton(context, '5. Pointer Events cơ bản', const PointerCoordinatesPage()),
-          ],
+      appBar: AppBar(title: const Text('BTLT4 - Form Validation')),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text('Sinh viên: Le Thai Bao - MSSV: 6451071003', style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 24),
+              
+              const SizedBox(height: 24),
+              const Text('BTLT4 - Form Validation', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Colors.teal)),
+              const SizedBox(height: 8),
+              _navButton(context, 'Bài 1: Form Đăng Ký', const RegistrationFormPage()),
+              _navButton(context, 'Bài 2: Form Thông Tin Cá Nhân', const PersonalInfoFormPage()),
+              _navButton(context, 'Bài 3: Form Khảo Sát', const SurveyFormPage()),
+              _navButton(context, 'Bài 4: Form Đặt Lịch', const BookingFormPage()),
+              _navButton(context, 'Bài 5: Form Upload Hồ Sơ', const FileUploadFormPage()),
+              _navButton(context, 'Bài 6: Form Đăng Ký Nâng Cao', const AdvancedRegistrationFormPage()),
+            ],
+          ),
         ),
       ),
     );
